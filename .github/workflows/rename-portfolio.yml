@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Rename portfolio file
         run: |
-          git mv abdul-wahab-portfolio.html index.html
+          git mv -f abdul-wahab-portfolio.html index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Rename portfolio to index.html"
