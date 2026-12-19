@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Muhammad Abdul Wahab — Unity and immersive XR developer. 28 projects: Meta Quest VR, AR, Kinect motion games, simulators and branded activations.">
+<link rel="icon" href="data:,">
+<title>Muhammad Abdul Wahab — Unity &amp; XR Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06070c;--panel:#0e1019;--panel2:#151826;--line:#262a3f;--text:#f4f1e8;--muted:#adb1c4;--gold:#e3b94e;--gold2:#f6d77c;--cyan:#43d9d2;--violet:#8b7cf6;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(760px 460px at 88% -5%,rgba(227,185,78,.17),transparent 65%),
+ radial-gradient(700px 540px at -12% 32%,rgba(67,217,210,.10),transparent 65%),
+ radial-gradient(600px 500px at 105% 72%,rgba(139,124,246,.09),transparent 65%),
+ linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+ background-size:auto,auto,auto,56px 56px,56px 56px}
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.75}
+a{color:inherit}button{font:inherit;min-height:40px;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px 80px}
+nav{position:sticky;top:12px;z-index:20;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:9px 10px 9px 18px;margin-top:14px;border:1px solid var(--line);border-radius:999px;background:rgba(10,12,20,.86);backdrop-filter:blur(14px)}
+.brand{font-family:"Chakra Petch";font-weight:700;letter-spacing:.05em}.brand b{color:var(--gold)}
+nav .links{display:flex;gap:2px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;padding:9px 13px;border-radius:999px}
+nav .links a:hover{color:var(--text);background:var(--panel2)}
+nav .links a.hire{background:var(--gold);color:#1b1402}
+.hero{display:grid;grid-template-columns:1.3fr .78fr;gap:56px;align-items:center;padding:64px 0 46px;position:relative}
+.status{display:inline-flex;gap:9px;align-items:center;border:1px solid #2b4a48;background:#0d1d1c;color:#9be8e3;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:800}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px rgba(67,217,210,.15);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(67,217,210,.05)}}
+h1{font-family:"Chakra Petch";font-size:clamp(44px,7.4vw,82px);line-height:.96;margin:24px 0 12px;letter-spacing:-.01em;text-transform:uppercase}
+h1 .outline{display:block;color:transparent;-webkit-text-stroke:2px #c9c3ae}
+h1 .gold{background:linear-gradient(100deg,var(--gold2),var(--gold) 55%,#b98a24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:"Chakra Petch";font-size:clamp(18px,3vw,26px);color:var(--cyan);font-weight:600;margin:0 0 18px}
+.role::before{content:"▸ ";color:var(--gold)}
+.lede{color:var(--muted);font-size:18px;max-width:620px;margin:0}
+.lede strong{color:var(--text)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 21px;border-radius:13px;text-decoration:none;font-weight:800;border:1px solid var(--line);background:rgba(14,16,25,.85)}
+.btn.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1402;border:0;box-shadow:0 10px 34px rgba(227,185,78,.22)}
+.btn:hover{transform:translateY(-2px)}
+.portrait{position:relative;padding:14px}
+.portrait .ring{position:absolute;inset:-26px -6px auto auto;width:230px;height:230px;border:1px dashed rgba(67,217,210,.45);border-radius:50%;animation:spin 46s linear infinite}
+.portrait .ring::after{content:"";position:absolute;top:12px;left:50%;width:9px;height:9px;border-radius:50%;background:var(--cyan)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait .frame{position:relative;border-radius:26px;overflow:hidden;border:1px solid #3d3658;box-shadow:24px 24px 0 rgba(227,185,78,.13),-16px -16px 70px rgba(67,217,210,.12)}
+.portrait .frame img{width:100%;height:452px;object-fit:cover;object-position:top center;display:block}
+.corner{position:absolute;width:26px;height:26px;border:3px solid var(--gold);z-index:3}
+.c-tl{top:0;left:0;border-right:0;border-bottom:0}.c-tr{top:0;right:0;border-left:0;border-bottom:0}
+.c-bl{bottom:0;left:0;border-right:0;border-top:0}.c-br{bottom:0;right:0;border-left:0;border-top:0}
+.mini{position:absolute;z-index:4;width:168px;border-radius:14px;overflow:hidden;border:1px solid #45405f;box-shadow:0 18px 44px rgba(0,0,0,.55);background:#0b0d15}
+.mini img{width:100%;height:94px;object-fit:cover;display:block}
+.mini span{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:6px 9px;color:var(--gold2)}
+.mini.a{left:-52px;top:52px;transform:rotate(-5deg)}
+.mini.b{right:-30px;bottom:64px;transform:rotate(4deg)}
+.chip-float{position:absolute;z-index:5;left:2px;bottom:-8px;background:rgba(10,12,20,.94);border:1px solid var(--line);border-radius:14px;padding:11px 16px;font-size:13px;font-weight:800}
+.chip-float span{display:block;color:var(--gold);font-family:"Chakra Petch";font-size:17px}
+.marquee{margin:34px -22px 0;border-block:1px solid var(--line);background:rgba(12,14,22,.7);overflow:hidden;padding:13px 0;transform:rotate(-.6deg)}
+.track{display:flex;gap:0;width:max-content;animation:scroll 34s linear infinite;font-family:"Chakra Petch";font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap}
+.track span{padding:0 18px}.track i{color:var(--gold);font-style:normal}.track .cy{color:var(--cyan)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);background:rgba(12,14,22,.85);overflow:hidden;margin-top:40px}
+.stat{padding:24px}.stat+.stat{border-left:1px solid var(--line)}
+.stat b{font-family:"Chakra Petch";font-size:36px;color:var(--gold);display:block;line-height:1}
+.stat:nth-child(even) b{color:var(--cyan)}
+.stat span{color:var(--muted);font-size:13.5px;font-weight:700}
+.brands{margin-top:26px;text-align:center;color:var(--muted);font-size:14px}
+.brands b{display:block;font-family:"Chakra Petch";color:#d8d2bd;font-size:clamp(17px,2.6vw,23px);letter-spacing:.04em;margin-top:6px;line-height:1.7}
+.brands b i{color:var(--gold);font-style:normal;padding:0 6px}
+section{padding-top:84px;scroll-margin-top:90px}
+.kicker{font-family:"Chakra Petch";color:var(--cyan);font-weight:700;font-size:13px;letter-spacing:.22em}
+h2{font-family:"Chakra Petch";font-size:clamp(32px,4.8vw,50px);line-height:1.05;margin:8px 0 10px;text-transform:uppercase}
+h2 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--muted);max-width:700px;margin:0 0 30px;font-size:16.5px}
+.feat{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+.feat .stack{display:grid;gap:18px}
+.fcard{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;padding:0;text-align:left;color:var(--text);background:#000;width:100%;min-height:250px}
+.fcard.big{min-height:518px}
+.fcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.fcard:hover img{transform:scale(1.05)}
+.fcard .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,9,.08) 35%,rgba(4,5,9,.92) 88%)}
+.fcard.big .shade{background:linear-gradient(180deg,rgba(4,5,9,.02) 28%,rgba(4,5,9,.72) 68%,rgba(4,5,9,.96) 92%)}
+.fcard .badge{position:absolute;top:18px;left:18px;z-index:2;background:var(--gold);color:#1b1402;font-weight:800;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.fcard.big h3{font-size:clamp(30px,4.2vw,44px)}
+.fcard.big p{font-size:15.5px;max-width:560px}
+.fcard .fbody{position:absolute;left:0;right:0;bottom:0;padding:24px}
+.fcard .no{position:absolute;top:16px;right:20px;font-family:"Chakra Petch";font-size:44px;font-weight:700;color:transparent;-webkit-text-stroke:1.5px rgba(246,215,124,.85)}
+.fcard h3{font-family:"Chakra Petch";font-size:clamp(22px,3vw,32px);margin:5px 0 5px;line-height:1.12}
+.fcard p{color:#cfd2df;margin:0;font-size:14.5px;max-width:520px}
+.tag{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.view{display:inline-block;margin-top:12px;background:var(--gold);color:#1b1402;font-weight:800;font-size:13px;padding:7px 13px;border-radius:999px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px}
+.filters button small{opacity:.65;font-weight:800;margin-left:5px}
+.filters button[aria-pressed="true"]{background:var(--gold);color:#1b1402;border-color:var(--gold)}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 8px 4px 16px;min-height:46px}
+.search input{background:none;border:0;color:var(--text);font:inherit;font-weight:600;width:170px;outline:none}
+.search input::placeholder{color:#7c8199}
+.count{color:var(--muted);font-size:14px;font-weight:700;margin:0 0 18px}.count b{color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;padding:0;color:var(--text);width:100%;transition:border-color .25s,transform .25s}
+.card:hover{border-color:#5a4f2a;transform:translateY(-4px)}
+.card .thumb{position:relative;overflow:hidden;display:block}
+.card .thumb img{width:100%;height:205px;object-fit:cover;display:block;background:#1a1d2c;transition:transform .55s ease}
+.card:hover .thumb img{transform:scale(1.07)}
+.card .idx{position:absolute;top:12px;left:12px;background:rgba(5,6,11,.82);border:1px solid #3a3f58;color:var(--gold2);font-family:"Chakra Petch";font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px}
+.card .stills{position:absolute;bottom:12px;right:12px;background:rgba(5,6,11,.85);color:#e8e4d4;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px}
+.card .body{padding:17px 18px 19px;display:block}
+.card h3{font-family:"Chakra Petch";font-size:19.5px;margin:5px 0 6px;line-height:1.2}
+.card p{color:var(--muted);font-size:14px;margin:0}
+.hidden{display:none!important}
+.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:36px;text-align:center;color:var(--muted)}
+.more{margin-top:24px;color:var(--muted)}.more a{color:var(--gold2);font-weight:800}
+.what{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.panel img{width:100%;height:168px;object-fit:cover;display:block}
+.panel .pbody{padding:22px 24px 24px}
+.panel .num{font-family:"Chakra Petch";color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.14em}
+.panel h3{font-family:"Chakra Petch";font-size:22px;margin:7px 0}
+.panel p{color:var(--muted);margin:0}
+.skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.skills span{border:1px solid var(--line);background:var(--panel2);padding:9px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.skills .hot{border-color:#6b5a24;color:var(--gold2);background:#171307}
+.process{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:rgba(12,14,22,.8)}
+.step{padding:24px}.step+.step{border-left:1px solid var(--line)}
+.step b{font-family:"Chakra Petch";font-size:30px;color:transparent;-webkit-text-stroke:1.5px var(--cyan);display:block}
+.step h3{font-family:"Chakra Petch";margin:8px 0 5px;font-size:18px}
+.step p{color:var(--muted);font-size:14px;margin:0}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:38px;align-items:start}
+.about p{color:var(--muted);font-size:17px}.about p strong{color:var(--text)}
+.quote{font-family:"Chakra Petch";font-size:23px;line-height:1.45;border:1px solid #6b5a24;background:linear-gradient(150deg,#1a1407,#100d08);border-radius:var(--radius);padding:34px 28px 28px;position:relative}
+.quote::before{content:"“";position:absolute;top:-4px;left:16px;font-size:72px;color:var(--gold);opacity:.5}
+.quote span{color:var(--gold)}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:6px 48px}
+.job{position:relative;padding:18px 0 18px 30px;border-bottom:1px solid #1b1e2e}
+.job::before{content:"";position:absolute;left:0;top:27px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.job .when{color:var(--cyan);font-weight:800;font-size:13px;letter-spacing:.06em}
+.job h3{margin:2px 0 0;font-family:"Chakra Petch";font-size:20px}
+.job p{margin:2px 0 0;color:var(--muted)}
+.contact{margin-top:86px;border:1px solid #4a3d18;border-radius:28px;padding:46px;background:radial-gradient(640px 320px at 92% 0%,rgba(227,185,78,.20),transparent 65%),radial-gradient(500px 300px at 0% 110%,rgba(67,217,210,.12),transparent 65%),var(--panel)}
+.contact h2{max-width:680px}
+.linkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.linkgrid a,.linkgrid button{text-decoration:none;text-align:left;border:1px solid var(--line);background:rgba(8,10,17,.9);color:var(--text);border-radius:15px;padding:16px;font-weight:800;min-height:66px}
+.linkgrid a:hover,.linkgrid button:hover{border-color:#6b5a24}
+.linkgrid small{display:block;color:var(--muted);font-weight:600;margin-top:2px;word-break:break-word}
+footer{color:#777d94;font-size:13.5px;padding:36px 0 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+dialog{border:1px solid #3a3f58;background:var(--panel);color:var(--text);border-radius:22px;padding:0;max-width:min(920px,95vw);width:100%;max-height:94vh;overflow:auto}
+dialog::backdrop{background:rgba(2,3,6,.88)}
+.stage{position:relative;background:#000}
+.stage img{width:100%;height:min(62vh,560px);object-fit:contain;display:block}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid #454a66;background:rgba(6,7,12,.85);color:var(--text);font-size:20px;font-weight:800}
+.arrow.prev{left:12px}.arrow.next{right:12px}
+.pos{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(6,7,12,.85);padding:4px 13px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--gold2)}
+dialog .dbody{padding:22px}dialog h3{font-family:"Chakra Petch";font-size:27px;margin:4px 0}dialog p{color:var(--muted)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;min-height:0;line-height:0}
+.thumbs button[aria-current="true"]{border-color:var(--gold)}
+.thumbs img{width:86px;height:54px;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:12px;background:rgba(6,7,12,.9);color:var(--text);border:1.5px solid var(--gold);border-radius:999px;padding:10px 22px 10px 10px;font-weight:800;font-size:15px;box-shadow:0 14px 44px rgba(0,0,0,.6)}
+.play i{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#1b1402;display:grid;place-items:center;font-style:normal;font-size:17px}
+.play:hover{background:#171307}
+#dplayer{aspect-ratio:16/9;background:#000}
+#dplayer iframe,#dplayer video{width:100%;height:100%;border:0;display:block}
+.vbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 22px 0}
+.vbar button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800}
+.vbar a{color:var(--gold2);font-weight:800;font-size:14px}
+.card .vbadge,.fcard .vbadge{position:absolute;top:12px;right:12px;z-index:2;background:var(--gold);color:#1b1402;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px}
+.fcard .vbadge{top:auto;bottom:18px;right:18px}
+.close{float:right;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:800}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;gap:44px;padding-top:40px}
+ .portrait{max-width:400px}.portrait .frame img{height:390px}
+ .mini.a{left:0}.mini.b{right:2px}.portrait .ring{inset:-18px 18px auto auto;width:180px;height:180px}
+ .feat{grid-template-columns:1fr}.fcard.big{min-height:380px}
+ .grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}
+ .stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
+ .process{grid-template-columns:1fr 1fr}.step:nth-child(3){border-left:0}.step:nth-child(n+3){border-top:1px solid var(--line)}
+ .about{grid-template-columns:1fr}.linkgrid{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .wrap{padding:0 16px 60px}.grid,.what,.linkgrid{grid-template-columns:1fr}
+ .marquee{margin-inline:-16px;transform:none}.card .thumb img{height:225px}.contact{padding:30px 20px}section{padding-top:62px}
+ .mini{width:132px}.mini img{height:74px}.search{width:100%}.search input{width:100%}
+ nav{border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track,.portrait .ring,.dot{animation:none}.btn:hover,.card:hover{transform:none}.fcard:hover img,.card:hover .thumb img{transform:none}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav aria-label="Page">
+  <div class="brand">AW<b>.</b>XR</div>
+  <div class="links"><a href="#featured">Featured</a><a href="#work">All work</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a class="hire" href="#contact">Hire me</a></div>
+</nav>
+<header class="hero">
+  <div>
+    <span class="status"><span class="dot"></span> Open to remote roles, relocation &amp; freelance</span>
+    <h1><span class="outline">Muhammad</span>Abdul <span class="gold">Wahab</span></h1>
+    <p class="role">Unity &amp; Immersive XR Developer</p>
+    <p class="lede">I build experiences people step <strong>inside</strong> — Meta Quest VR, augmented reality, Kinect motion games and branded activations that stop a crowd at a mall, an exhibition, or an event. <strong>9–10 years in Unity3D</strong>, delivered under real launch-day deadlines.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">Explore 28 projects ↓</a>
+      <a class="btn" href="https://docs.google.com/document/d/1c2psja5SRi_nwn-dVJKmGBryZ_TkqTC1ynD0v1cKK8s/edit?tab=t.0" target="_blank" rel="noopener">Demo videos ↗</a>
+      <a class="btn" href="mailto:mawak93@gmail.com">Email me</a>
+    </div>
+  </div>
+  <div class="portrait">
+    <div class="ring" aria-hidden="true"></div>
+    <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+    <div class="frame"><img src="assets/headshot.jpg" alt="Portrait of Muhammad Abdul Wahab"></div>
+    <div class="mini a"><img src="assets/kinect-runner-cabo.jpg" alt="IIB Kinect motion runner"><span>KINECT RUNNER</span></div>
+    <div class="mini b"><img src="assets/adsb-vr-25.jpg" alt="Open water from the deck in ADSB marine VR training"><span>ADSB VR ★</span></div>
+    <div class="chip-float"><span>Since 2015</span>Unity · VR · AR · Kinect</div>
+  </div>
+</header>
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+<div class="stats">
+  <div class="stat"><b>9–10</b><span>years of Unity3D</span></div>
+  <div class="stat"><b>28</b><span>projects on this page</span></div>
+  <div class="stat"><b>102</b><span>real build stills</span></div>
+  <div class="stat"><b>6+</b><span>platforms, Quest to Kinect</span></div>
+</div>
+<p class="brands">Interactive work built for names people already know
+<b>Nestlé<i>✦</i>Tang<i>✦</i>Olper’s<i>✦</i>J. Fragrances<i>✦</i>parodontax<i>✦</i>ALDO<i>✦</i>IIB</b></p>
+<section id="featured">
+  <div class="kicker">// START HERE</div>
+  <h2>Featured <em>worlds</em></h2>
+  <p class="sub">ADSB marine VR training leads — a guided engine-start procedure at a boat’s helm — alongside a full-body Kinect game and a virtual store with someone to talk to. Open any one to watch its demo video and browse its stills.</p>
+  <div class="feat" id="feat"></div>
+</section>
+<section id="work">
+  <div class="kicker">// THE COMPLETE ARCHIVE</div>
+  <h2>All <em>28 projects</em></h2>
+  <p class="sub">Everything — VR games, simulators, virtual tours and stores, AR, Kinect motion pieces and live branded activations. Every card plays the real demo video and opens a gallery of stills from the build.</p>
+  <div class="controls">
+    <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search projects…" aria-label="Search projects"></label>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty hidden" id="empty">No project matches that yet — try “VR”, “Kinect” or a brand name.</div>
+  <p class="more">All 28 demo videos play right here — tap a project and press play. The originals also live in my <a href="https://docs.google.com/document/d/1c2psja5SRi_nwn-dVJKmGBryZ_TkqTC1ynD0v1cKK8s/edit?tab=t.0" target="_blank" rel="noopener">portfolio document</a>, <a href="https://www.youtube.com/channel/UCCfm8nFe44HNykM-FgyGG_g" target="_blank" rel="noopener">YouTube channel</a> and <a href="https://drive.google.com/drive/folders/1ypkDMDM907EbKbIWUnB_TF7-mHkhzpqq?usp=drive_link" target="_blank" rel="noopener">Drive folder</a>.</p>
+</section>
+<section id="expertise">
+  <div class="kicker">// CAPABILITIES</div>
+  <h2>What I <em>build</em></h2>
+  <p class="sub">From first client conversation to a headset running smoothly in front of a live audience — including proposing the more futuristic approach when the brief undersells what’s possible.</p>
+  <div class="what">
+    <article class="panel"><img src="assets/quest-car-40.jpg" alt="Driving in VR on Meta Quest" loading="lazy"><div class="pbody"><div class="num">01 / VR</div><h3>Meta Quest &amp; standalone VR</h3><p>Games, simulators, training and virtual tours built for Quest headsets — interaction, comfort and performance tuned for people trying VR for the first time.</p></div></article>
+    <article class="panel"><img src="assets/ar-object-50.jpg" alt="Augmented reality object placement" loading="lazy"><div class="pbody"><div class="num">02 / AR</div><h3>Augmented reality</h3><p>ARCore, ARKit and Vuforia experiences for Android and iOS — product visualisation, object placement and campaign AR.</p></div></article>
+    <article class="panel"><img src="assets/kinect-parrot-50.jpg" alt="Kinect body tracking driving a giant parrot" loading="lazy"><div class="pbody"><div class="num">03 / MOTION</div><h3>Kinect &amp; Leap Motion</h3><p>Full-body motion games, photo booths and gesture-controlled installations where the player’s body is the controller.</p></div></article>
+    <article class="panel"><img src="assets/cricket-vr-50.jpg" alt="VR cricket live at a J. Fragrances event" loading="lazy"><div class="pbody"><div class="num">04 / LIVE</div><h3>Branded activations</h3><p>Mall activations, event activations and BTL activities for major brands — executed and deployed within very tight deadlines.</p></div></article>
+  </div>
+  <div class="skills">
+    <span class="hot">Unity3D</span><span class="hot">C#</span><span class="hot">Meta Quest</span><span class="hot">Kinect</span>
+    <span>ARCore</span><span>ARKit</span><span>Vuforia</span><span>Leap Motion</span><span>Photon multiplayer</span>
+    <span>Firebase</span><span>Android</span><span>iOS</span><span>VR tours</span><span>Simulators</span>
+    <span>Event installations</span><span>Flutter</span>
+  </div>
+  <div class="process">
+    <div class="step"><b>01</b><h3>Understand the brief</h3><p>The audience, the space, the deadline — and what would actually make people stop and queue.</p></div>
+    <div class="step"><b>02</b><h3>Propose bolder</h3><p>If there’s a more futuristic approach to the problem, I’ll show it before we settle.</p></div>
+    <div class="step"><b>03</b><h3>Build &amp; tune</h3><p>Unity build, interaction and performance tuned on the real headset or sensor.</p></div>
+    <div class="step"><b>04</b><h3>Ship it live</h3><p>On the floor, at the event, in front of a crowd — running smoothly on launch day.</p></div>
+  </div>
+</section>
+<section>
+  <div class="about">
+    <div>
+      <div class="kicker">// THE DEVELOPER</div>
+      <h2>About <em>me</em></h2>
+      <p>I’ve worked in interactive technology since <strong>2015</strong>, across mobile games, virtual reality, augmented reality and Kinect applications — solo, in teams, and freelancing for big companies who needed a brand identity people could walk into.</p>
+      <p>The part I’m proudest of isn’t only the build. It’s understanding the client, <strong>proposing a better, more futuristic approach</strong> to their problem, and then actually shipping it — on the floor, at the event, with a queue forming.</p>
+      <p>I own a <strong>Meta Quest 3</strong>, I’m immediately available, and I’m looking for a team or client who wants immersive work done properly.</p>
+    </div>
+    <div class="quote">My principle in working is <span>innovation</span> — the essence of my field is creating cutting-edge and captivating experiences.”</div>
+  </div>
+</section>
+<section id="experience">
+  <div class="kicker">// 2015 → TODAY</div>
+  <h2>Experience</h2>
+  <p class="sub">A decade of studios, each one shipping interactive work for real audiences.</p>
+  <div class="timeline" id="timeline"></div>
+</section>
+<div class="contact" id="contact">
+  <div class="kicker">// NEXT WORLD</div>
+  <h2>Have a world that needs building?</h2>
+  <p class="sub" style="margin-bottom:0">A remote Unity / XR role, a relocation opportunity, or a freelance project with a deadline — send me the brief and I’ll tell you honestly how I’d build it.</p>
+  <div class="linkgrid">
+    <a href="mailto:mawak93@gmail.com">Email<small>mawak93@gmail.com</small></a>
+    <button id="copy" type="button">Copy email<small id="copymsg">Tap to copy my address</small></button>
+    <a href="https://docs.google.com/document/d/1c2psja5SRi_nwn-dVJKmGBryZ_TkqTC1ynD0v1cKK8s/edit?tab=t.0" target="_blank" rel="noopener">Portfolio doc ↗<small>All projects &amp; demo links</small></a>
+    <a href="https://www.youtube.com/channel/UCCfm8nFe44HNykM-FgyGG_g" target="_blank" rel="noopener">YouTube ↗<small>Project demo videos</small></a>
+    <a href="https://www.linkedin.com/in/mawak93" target="_blank" rel="noopener">LinkedIn ↗<small>in/mawak93</small></a>
+    <a href="https://github.com/mawak93" target="_blank" rel="noopener">GitHub ↗<small>github.com/mawak93</small></a>
+  </div>
+</div>
+<footer><span>Muhammad Abdul Wahab Ahmed Khan — Unity &amp; XR Developer</span><span>VR · AR · Kinect · Leap Motion · Photon · Firebase</span></footer>
+</div>
+<dialog id="dlg" aria-labelledby="dtitle">
+  <div class="stage" id="dstage">
+    <img id="dimg" alt="">
+    <button class="arrow prev" id="dprev" type="button" aria-label="Previous still">‹</button>
+    <button class="arrow next" id="dnext" type="button" aria-label="Next still">›</button>
+    <span class="pos" id="dpos"></span>
+    <button class="play" id="dplay" type="button"><i>▶</i> Watch demo video</button>
+  </div>
+  <div id="dplayer" class="hidden"></div>
+  <div class="vbar hidden" id="dvbar"><button id="dstills" type="button">▦ Back to stills</button><a id="dsource" target="_blank" rel="noopener">Open video in a new tab ↗</a></div>
+  <div class="dbody"><button class="close" id="dclose" type="button">Close ✕</button>
+  <div class="tag" id="dtag"></div><h3 id="dtitle"></h3><p id="ddesc"></p>
+  <div class="thumbs" id="dthumbs"></div>
+  <p><a href="https://docs.google.com/document/d/1c2psja5SRi_nwn-dVJKmGBryZ_TkqTC1ynD0v1cKK8s/edit?tab=t.0" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:800">Full portfolio document ↗</a></p></div>
+</dialog>
+<script>
+var GALLERY={"adsb-vr": ["adsb-vr-25.jpg", "adsb-vr-50.jpg", "adsb-vr-75.jpg"], "aldo": ["aldo-25.jpg", "aldo-50.jpg"], "ar-foundation": ["ar-foundation-25.jpg", "ar-foundation-50.jpg", "ar-foundation-75.jpg"], "ar-object": ["ar-object-25.jpg", "ar-object-50.jpg", "ar-object-75.jpg"], "basketball-vr": ["basketball-vr-25.jpg", "basketball-vr-50.jpg", "basketball-vr-75.jpg"], "bike-simulator": ["bike-simulator-25.jpg", "bike-simulator-50.jpg", "bike-simulator-75.jpg"], "bloom-vr": ["bloom-vr-25.jpg", "bloom-vr-50.jpg", "bloom-vr-75.jpg"], "breaking-point": ["breaking-point-25.jpg", "breaking-point-50.jpg", "breaking-point-75.jpg"], "cricket-vr": ["cricket-vr-25.jpg", "cricket-vr-50.jpg", "cricket-vr-75.jpg"], "djibouti-vr": ["djibouti-vr-25.jpg", "djibouti-vr-50.jpg", "djibouti-vr-75.jpg"], "fruita-vitals": ["fruita-vitals-25.jpg", "fruita-vitals-50.jpg", "fruita-vitals-75.jpg"], "kinect-parodontax": ["kinect-parodontax-25.jpg", "kinect-parodontax-50.jpg", "kinect-parodontax-75.jpg"], "kinect-parrot": ["kinect-parrot-50.jpg", "kinect-parrot-75.jpg"], "kinect-runner": ["kinect-runner-15.jpg", "kinect-runner-30.jpg", "kinect-runner-45.jpg", "kinect-runner-60.jpg", "kinect-runner-75.jpg", "kinect-runner-90.jpg", "kinect-runner-cabo.jpg"], "lighting-demo": ["lighting-demo-25.jpg", "lighting-demo-50.jpg", "lighting-demo-75.jpg"], "mmt-event": ["mmt-event-25.jpg", "mmt-event-50.jpg", "mmt-event-75.jpg"], "nestle-vr": ["nestle-vr-25.jpg", "nestle-vr-50.jpg", "nestle-vr-75.jpg"], "olpers-branded": ["olpers-branded-25.jpg", "olpers-branded-50.jpg", "olpers-branded-75.jpg"], "quest-car": ["quest-car-20.jpg", "quest-car-40.jpg", "quest-car-60.jpg", "quest-car-80.jpg"], "quest-fitness": ["quest-fitness-20.jpg", "quest-fitness-40.jpg", "quest-fitness-60.jpg", "quest-fitness-80.jpg"], "quest-mining": ["quest-mining-20.jpg", "quest-mining-40.jpg", "quest-mining-60.jpg", "quest-mining-80.jpg"], "quest-rollercoaster": ["quest-rollercoaster-25.jpg", "quest-rollercoaster-50.jpg", "quest-rollercoaster-75.jpg"], "robot-movement": ["robot-movement-25.jpg", "robot-movement-50.jpg", "robot-movement-75.jpg"], "sheikh-vr-tour": ["sheikh-vr-tour-25.jpg", "sheikh-vr-tour-50.jpg", "sheikh-vr-tour-75.jpg"], "standalone-vr": ["standalone-vr-25.jpg", "standalone-vr-50.jpg", "standalone-vr-75.jpg"], "tang-branded": ["tang-branded-25.jpg", "tang-branded-50.jpg", "tang-branded-75.jpg"], "tsd-latest": ["tsd-latest-25.jpg", "tsd-latest-50.jpg", "tsd-latest-75.jpg"], "vr-bubbles": ["vr-bubbles-20.jpg", "vr-bubbles-40.jpg", "vr-bubbles-60.jpg", "vr-bubbles-80.jpg"], "vr-house-tour": ["vr-house-tour-25.jpg", "vr-house-tour-50.jpg", "vr-house-tour-75.jpg"], "vr-mining-drive": ["vr-mining-drive-25.jpg", "vr-mining-drive-50.jpg", "vr-mining-drive-75.jpg"], "vr-supermarket": ["vr-supermarket-25.jpg", "vr-supermarket-50.jpg", "vr-supermarket-75.jpg"], "vr-tsd": ["vr-tsd-25.jpg", "vr-tsd-50.jpg", "vr-tsd-75.jpg"]};
+var projects=[
+ {s:["adsb-vr"],cover:"adsb-vr-50.jpg",focus:"78% center",c:["vr","sim"],t:"VR · Marine training",n:"ADSB Marine VR Training",d:"Marine training at a boat's helm in VR: a guided starting-the-engine sequence — check for neutral, pick the key and RFID — with working screens, gauges and instruments in front of you and open water beyond the bow."},
+ {s:["kinect-runner"],cover:"kinect-runner-cabo.jpg",c:["kinect","brand"],t:"Kinect · Branded game",n:"IIB Motion Runner",d:"A full-body Kinect runner: step left or right to change lanes, raise both hands to jump, and collect sustainable items — with a live body-tracking silhouette on screen and a Portuguese tutorial for the Cabo Verde audience."},
+ {s:["quest-mining","vr-mining-drive"],cover:"quest-mining-40.jpg",c:["vr","sim"],t:"VR · Simulator",n:"VR Mining Simulator",d:"Heavy machinery from the operator's cab in a headset, with live weight, time-remaining and tutorial readouts built into the world — plus the earlier mining-drive build in the gallery."},
+ {s:["aldo"],cover:"aldo-50.jpg",c:["vr","tour","brand"],t:"VR · Virtual store",n:"ALDO Virtual Store",d:"A walk-in virtual retail store — lit shelving, product walls and a store assistant character you can walk up to and talk to."},
+ {s:["cricket-vr"],cover:"cricket-vr-50.jpg",c:["brand","vr"],t:"Branded activation · VR",n:"J. Fragrances VR Cricket",d:"A VR cricket game deployed live at a J. Fragrances event — headset on the player, gameplay mirrored to a big screen for the crowd."},
+ {s:["nestle-vr","fruita-vitals"],cover:"nestle-vr-50.jpg",c:["brand","vr"],t:"Branded activation · VR",n:"Nestlé Fruita Vitals VR",d:"Hands-on branded VR for Nestlé Fruita Vitals — tracked hands pouring and interacting inside a bright campaign world. Both demo cuts are in the gallery."},
+ {s:["bloom-vr"],cover:"bloom-vr-50.jpg",c:["vr","tour"],t:"VR · Immersive space",n:"Bloom VR",d:"A neon-lit futuristic VR interior — glowing sculptural columns, teal light and a space designed to be stood inside, not looked at."},
+ {s:["quest-car"],cover:"quest-car-40.jpg",c:["vr","sim"],t:"Meta Quest · Driving",n:"Quest Car Driving",d:"Standalone Quest driving from the driver's seat — full dashboard, mirrors and a city rolling past the windscreen."},
+ {s:["mmt-event","robot-movement"],cover:"robot-movement-50.jpg",c:["vr","sim"],t:"VR · Medical technology",n:"Medical Device & Robot VR",d:"Medical-technology VR from my Maria Medical Technology work: a treatment room, patient table, robotic arm movement and an in-world control tablet."},
+ {s:["kinect-parrot"],cover:"kinect-parrot-50.jpg",c:["kinect"],t:"Kinect · Motion",n:"Kinect Parrot",d:"Your body becomes the bird: Kinect skeleton tracking drives a giant parrot's wings in the room, with swipe gestures to switch what you're controlling."},
+ {s:["kinect-parodontax"],cover:"kinect-parodontax-50.jpg",c:["kinect","brand"],t:"Kinect · Branded game",n:"parodontax Plaque Game",d:"A mall Kinect game where players physically scrub plaque off a giant on-screen smile — no controller, just the player in front of the screen."},
+ {s:["quest-rollercoaster"],cover:"quest-rollercoaster-50.jpg",c:["vr"],t:"Meta Quest · Ride",n:"Quest Roller Coaster",d:"A standalone Quest roller-coaster over a night city — the classic first-VR thrill, tuned for comfort on mobile headset hardware."},
+ {s:["breaking-point"],cover:"breaking-point-50.jpg",c:["vr"],t:"VR · Experience",n:"The Breaking Point",d:"A VR office you can let loose in — desks, monitors and a very breakable workplace under a neon Breaking Point sign."},
+ {s:["bike-simulator"],cover:"bike-simulator-50.jpg",c:["sim","brand"],t:"Simulator · Live event",n:"Bike Simulator",d:"A ride simulator pairing a real bike with a virtual road on the big screen, built for exhibition floors and queues."},
+ {s:["vr-house-tour"],cover:"vr-house-tour-50.jpg",c:["vr","tour"],t:"VR · Property tour",n:"VR House Tour",d:"A walk-through virtual property tour with labelled rooms, letting buyers stand inside a home before it exists."},
+ {s:["sheikh-vr-tour"],cover:"sheikh-vr-tour-50.jpg",c:["vr","tour"],t:"VR · Heritage tour",n:"Sheikh VR Tour",d:"An open-air heritage tour in VR — fort walls, trees and desert light, visited from anywhere."},
+ {s:["djibouti-vr"],cover:"djibouti-vr-50.jpg",c:["vr","tour"],t:"VR · Destination",n:"Djibouti VR",d:"A virtual destination experience — travel somewhere new without leaving the room."},
+ {s:["vr-supermarket"],cover:"vr-supermarket-50.jpg",c:["vr","tour"],t:"VR · Virtual store",n:"VR Supermarket",d:"A browsable virtual supermarket: shelves, products, a basket and a running total as you shop in VR."},
+ {s:["standalone-vr"],cover:"standalone-vr-50.jpg",c:["vr","tour"],t:"Standalone VR · Interior",n:"Standalone VR Interior",d:"A photoreal-leaning interior on standalone hardware, explored with tracked hands — furniture, fabric and warm light."},
+ {s:["tsd-latest","vr-tsd"],cover:"tsd-latest-50.jpg",c:["vr","tour"],t:"VR · Virtual space",n:"TSD Virtual Space",d:"A character-led virtual office space, shown across builds — the latest lit interior and the earlier TSD room in one gallery."},
+ {s:["lighting-demo"],cover:"lighting-demo-50.jpg",c:["tour"],t:"Unity · Lighting",n:"Real-Time Lighting Demo",d:"A Unity lighting study: raw concrete, floating shelving and warm practicals — the craft underneath every interior above."},
+ {s:["ar-foundation"],cover:"ar-foundation-50.jpg",c:["ar"],t:"AR · AR Foundation",n:"AR Foundation Experience",d:"Mobile augmented reality built on Unity AR Foundation for Android and iOS — real rooms, virtual furniture and styles to switch between."},
+ {s:["ar-object"],cover:"ar-object-50.jpg",c:["ar"],t:"AR · Vuforia",n:"AR Object Viewer",d:"Marker-based AR that lifts 3D objects off the page — inspect, rotate and step through a catalogue through the phone camera."},
+ {s:["basketball-vr"],cover:"basketball-vr-50.jpg",c:["vr"],t:"VR · Sport",n:"VR Basketball",d:"Shoot hoops in virtual reality — fast to learn, hard to put down, ideal for event queues."},
+ {s:["quest-fitness"],cover:"quest-fitness-40.jpg",c:["vr"],t:"Meta Quest · Fitness",n:"Quest Fitness",d:"Movement-first VR fitness on Meta Quest, turning a workout into a game loop."},
+ {s:["vr-bubbles"],cover:"vr-bubbles-40.jpg",c:["vr"],t:"VR · Game",n:"VR Bubbles",d:"A stereoscopic bubble-popping VR game against the clock — score and time floating in a snowy sky, shown exactly as the headset sees it."},
+ {s:["tang-branded"],cover:"tang-branded-50.jpg",c:["brand"],t:"Branded activation",n:"Tang Branded Experience",d:"A colourful branded interactive world — pineapples, low-poly animals and Tang packs hidden in the grass — built to pull shoppers toward the stand."},
+ {s:["olpers-branded"],cover:"olpers-branded-50.jpg",c:["brand"],t:"Branded activation · Live",n:"Olper's In-Store Activation",d:"A campaign interactive running live in-store for Olper's, designed for high-footfall spaces and first-time players."}
+];
+var VIDEOS={
+ "adsb-vr":["d","1AlrdpSnPy1R79P6a1_HinDCDMZURXJIg"],
+ "kinect-runner":["f","assets/kinect-runner.mp4"],
+ "quest-mining":["y","cIjQAAuWLuA"],
+ "aldo":["d","1b_VhejXNfw40jAg6nlGY38ULdhOg7X6k"],
+ "cricket-vr":["d","1_T13Opq0GCjPnmht5P4g23-5kcLAxiqi"],
+ "nestle-vr":["d","180nZKKJFUMVtFrDYfufEpuqnQ9tDIw1T"],
+ "bloom-vr":["d","1Dn1Y60XyEUaFzzRo-QFFs-zA-AuqxbQM"],
+ "quest-car":["y","WiwIDH7j2uQ"],
+ "mmt-event":["d","1LkeNeBtC3hm3D17xiVf4XhsqyQv-cX_O"],
+ "kinect-parrot":["y","Pvh6ngVj7OE"],
+ "kinect-parodontax":["y","NuhOGBzFefQ"],
+ "quest-rollercoaster":["y","fg9AKg-ykVA"],
+ "breaking-point":["d","1g1Y3NUpUbDQ1QO3gNEB3A4etnK2-ie9F"],
+ "bike-simulator":["d","1oKl5TmRJ6ItNFHe0k2vWHLcyIMTpwisa"],
+ "vr-house-tour":["y","GfDZJxwF3Dg"],
+ "sheikh-vr-tour":["d","1Efx3wEUcZeIMMlK0Q3KamM5Nge3ms5qc"],
+ "djibouti-vr":["d","1A8adYubEcdBdNf99nillTrRUocKVuI7_"],
+ "vr-supermarket":["y","_ZY-oJ-TrSM"],
+ "standalone-vr":["d","1xnoJCzZYXndO8tPMl1467kCXzCIygYrN"],
+ "tsd-latest":["d","19vHkFRlL6riiU5XMDcavStr_3U6GjnuB"],
+ "lighting-demo":["d","1cmsM9kbfIZca20IrtvJLjoYWT74otev2"],
+ "ar-foundation":["y","F1VVMCtmmBo"],
+ "ar-object":["y","VQ__d-dM9pk"],
+ "basketball-vr":["d","1gEfSjiNbwQNVXkywCaTzSTzFq7NmhSM9"],
+ "quest-fitness":["y","o1Lwuo8TOl8"],
+ "vr-bubbles":["y","tYjHkET0NLM"],
+ "tang-branded":["y","yfLBacdqz3A"],
+ "olpers-branded":["y","8PMbRYw9RZs"]
+};
+function videoUrls(p){
+  var v=VIDEOS[p.s[0]];if(!v)return null;
+  if(v[0]==='y')return{embed:'https://www.youtube.com/embed/'+v[1]+'?rel=0&autoplay=1',link:'https://www.youtube.com/watch?v='+v[1],label:'Watch on YouTube ↗'};
+  if(v[0]==='d')return{embed:'https://drive.google.com/file/d/'+v[1]+'/preview',link:'https://drive.google.com/file/d/'+v[1]+'/view',label:'Open video in Google Drive ↗'};
+  return{file:v[1],link:v[1],label:'Open video file ↗'};
+}
+
+projects.forEach(function(p){
+  p.imgs=[];
+  p.s.forEach(function(s){(GALLERY[s]||[]).forEach(function(f){p.imgs.push(f)})});
+  p.imgs=[p.cover].concat(p.imgs.filter(function(f){return f!==p.cover}));
+});
+var dlg=document.getElementById('dlg'),cur=null,pos=0;
+function show(i){
+  pos=(i+cur.imgs.length)%cur.imgs.length;
+  var im=document.getElementById('dimg');
+  im.src='assets/'+cur.imgs[pos];im.alt=cur.n+' — still '+(pos+1)+' of '+cur.imgs.length;
+  document.getElementById('dpos').textContent=(pos+1)+' / '+cur.imgs.length;
+  document.querySelectorAll('#dthumbs button').forEach(function(b,j){b.setAttribute('aria-current',j===pos?'true':'false')});
+}
+function stopVideo(){
+  var pl=document.getElementById('dplayer');pl.innerHTML='';pl.classList.add('hidden');
+  document.getElementById('dvbar').classList.add('hidden');
+  document.getElementById('dstage').classList.remove('hidden');
+}
+function playVideo(){
+  var u=videoUrls(cur);if(!u)return;
+  var pl=document.getElementById('dplayer');pl.innerHTML='';
+  if(u.file){
+    var v=document.createElement('video');
+    v.src=u.file;v.controls=true;v.autoplay=true;v.playsInline=true;v.poster='assets/'+cur.cover;
+    pl.appendChild(v);
+  }else{
+    var f=document.createElement('iframe');
+    f.src=u.embed;f.title=cur.n+' — demo video';f.loading='lazy';f.allowFullscreen=true;
+    f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+    f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
+    pl.appendChild(f);
+  }
+  var a=document.getElementById('dsource');a.href=u.link;a.textContent=u.label;
+  document.getElementById('dstage').classList.add('hidden');
+  pl.classList.remove('hidden');document.getElementById('dvbar').classList.remove('hidden');
+}
+document.getElementById('dplay').addEventListener('click',playVideo);
+document.getElementById('dstills').addEventListener('click',stopVideo);
+function openProject(p){
+  stopVideo();
+  cur=p;
+  document.getElementById('dtag').textContent=p.t;
+  document.getElementById('dtitle').textContent=p.n;
+  document.getElementById('ddesc').textContent=p.d;
+  var th=document.getElementById('dthumbs');th.innerHTML='';
+  p.imgs.forEach(function(f,j){
+    var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Still '+(j+1));
+    b.innerHTML='<img alt="" loading="lazy">';b.querySelector('img').src='assets/'+f;
+    b.addEventListener('click',function(){show(j)});th.appendChild(b);
+  });
+  show(0);dlg.showModal();
+}
+document.getElementById('dclose').addEventListener('click',function(){dlg.close()});
+document.getElementById('dprev').addEventListener('click',function(){show(pos-1)});
+document.getElementById('dnext').addEventListener('click',function(){show(pos+1)});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',stopVideo);
+document.addEventListener('keydown',function(e){
+  if(!dlg.open)return;
+  if(e.key==='ArrowLeft')show(pos-1);
+  if(e.key==='ArrowRight')show(pos+1);
+});
+var feat=document.getElementById('feat');
+function fcard(p,no,big){
+  var b=document.createElement('button');b.className='fcard'+(big?' big':'');b.type='button';
+  b.innerHTML='<img alt=""><span class="shade"></span>'+(big?'<span class="badge">★ Highlight</span>':'')+'<span class="no"></span><span class="fbody"><span class="tag"></span><h3></h3><p></p><span class="view"></span></span>';
+  var im=b.querySelector('img');im.src='assets/'+p.cover;im.alt=p.n+' — project still';if(p.focus)im.style.objectPosition=p.focus;
+  b.querySelector('.no').textContent=no;b.querySelector('.tag').textContent=p.t;
+  b.querySelector('h3').textContent=p.n;b.querySelector('p').textContent=p.d;
+  b.querySelector('.view').textContent='▶ Video + '+p.imgs.length+' stills';
+  b.addEventListener('click',function(){openProject(p)});
+  return b;
+}
+feat.appendChild(fcard(projects[0],'01',true));
+var stack=document.createElement('div');stack.className='stack';
+stack.appendChild(fcard(projects[1],'02'));stack.appendChild(fcard(projects[3],'03'));
+feat.appendChild(stack);
+var cats=[["all","All"],["vr","VR / Quest"],["sim","Simulators & training"],["tour","Tours & stores"],["kinect","Kinect & motion"],["ar","AR"],["brand","Branded"]];
+var active='all',query='';
+var fbox=document.getElementById('filters');
+cats.forEach(function(c){
+  var n=c[0]==='all'?projects.length:projects.filter(function(p){return p.c.indexOf(c[0])>-1}).length;
+  var b=document.createElement('button');b.type='button';b.dataset.f=c[0];
+  b.setAttribute('aria-pressed',c[0]==='all'?'true':'false');
+  b.innerHTML='<span></span><small></small>';b.querySelector('span').textContent=c[1];b.querySelector('small').textContent=n;
+  b.addEventListener('click',function(){
+    active=c[0];
+    fbox.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true');render();
+  });
+  fbox.appendChild(b);
+});
+var grid=document.getElementById('grid');
+projects.forEach(function(p,i){
+  var b=document.createElement('button');b.className='card';b.type='button';p.el=b;
+  b.innerHTML='<span class="thumb"><img loading="lazy" alt=""><span class="idx"></span><span class="vbadge">▶ Video</span><span class="stills"></span></span><span class="body"><span class="tag"></span><h3></h3><p></p></span>';
+  var im=b.querySelector('img');im.src='assets/'+p.cover;im.alt=p.n+' — project still';if(p.focus)im.style.objectPosition=p.focus;
+  b.querySelector('.idx').textContent=String(i+1).padStart(2,'0');
+  b.querySelector('.stills').textContent='▦ '+p.imgs.length+' stills';
+  b.querySelector('.tag').textContent=p.t;b.querySelector('h3').textContent=p.n;b.querySelector('p').textContent=p.d;
+  b.addEventListener('click',function(){openProject(p)});
+  grid.appendChild(b);
+});
+function render(){
+  var shown=0;
+  projects.forEach(function(p){
+    var ok=(active==='all'||p.c.indexOf(active)>-1)&&(!query||(p.n+' '+p.t+' '+p.d).toLowerCase().indexOf(query)>-1);
+    p.el.classList.toggle('hidden',!ok);if(ok)shown++;
+  });
+  document.getElementById('empty').classList.toggle('hidden',shown>0);
+  document.getElementById('count').innerHTML='Showing <b>'+shown+'</b> of '+projects.length+' projects — tap any card to watch its video and stills.';
+}
+document.getElementById('q').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();render()});
+render();
+var words=['META QUEST','KINECT','UNITY3D','ARCORE','LEAP MOTION','PHOTON','ARKIT','VUFORIA','FIREBASE','C#','VR TOURS','SIMULATORS'];
+var half=words.map(function(w,i){return '<span'+(i%3===1?' class="cy"':'')+'>'+w+'</span><i>✦</i>'}).join('');
+document.getElementById('track').innerHTML=half+half;
+var jobs=[
+ ["FROM 2023","Unity Developer","AVR Labs"],
+ ["2022 — 2023","AR / VR Developer","Maria Medical Technology"],
+ ["2020 — 2022","Unity Developer","Abtach"],
+ ["2018 — 2020","Unreal Developer","Innovative Solutions"],
+ ["2017 — 2018","Unity Developer","Protege Global"],
+ ["2016 — 2017","Unity XR Developer","Appmetrik"],
+ ["2015 — 2016","Unity Developer","Technosol"]
+];
+var tl=document.getElementById('timeline');
+jobs.forEach(function(j){
+  var d=document.createElement('div');d.className='job';
+  d.innerHTML='<div class="when"></div><h3></h3><p></p>';
+  d.querySelector('.when').textContent=j[0];d.querySelector('h3').textContent=j[1];d.querySelector('p').textContent=j[2];
+  tl.appendChild(d);
+});
+document.getElementById('copy').addEventListener('click',function(){
+  var m=document.getElementById('copymsg');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText('mawak93@gmail.com').then(function(){m.textContent='Copied — mawak93@gmail.com'},function(){m.textContent='mawak93@gmail.com'});
+  }else m.textContent='mawak93@gmail.com';
+});
+(function(){
+  var cv=document.getElementById('stars'),ctx=cv.getContext('2d'),pts=[],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    cv.width=document.documentElement.clientWidth;cv.height=innerHeight;pts=[];
+    var n=Math.min(90,Math.round(cv.width*cv.height/16000));
+    for(var i=0;i<n;i++)pts.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.4,s:Math.random()*.14+.03,g:Math.random()<.3});
+    draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    pts.forEach(function(p){
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);
+      ctx.fillStyle=p.g?'rgba(227,185,78,.75)':'rgba(150,220,215,.55)';ctx.fill();
+    });
+  }
+  function tick(){
+    pts.forEach(function(p){p.y-=p.s;if(p.y<-4){p.y=cv.height+4;p.x=Math.random()*cv.width}});
+    draw();requestAnimationFrame(tick);
+  }
+  addEventListener('resize',size);size();
+  if(!reduced)requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
