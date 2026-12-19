@@ -416,7 +416,7 @@ function playVideo(){
   }else{
     var f=document.createElement('iframe');
     f.src=u.embed;f.title=cur.n+' — demo video';f.loading='lazy';f.allowFullscreen=true;
-    f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+    
     f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
     f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
     pl.appendChild(f);
